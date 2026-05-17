@@ -1,0 +1,17 @@
+# Student Management System - Requirements
+# This project uses only Python built-in libraries - no external packages needed!
+
+# Python Version
+# Python 3.6 or higher required
+
+# Built-in Libraries Used:
+# - json (for data storage and reading)
+# - os (for file operations)
+# - datetime (for timestamp recording)
+
+# To run the project:
+# python student_management.py
+# or
+# python3 student_management.py
+
+# No pip installation needed - just run the script!

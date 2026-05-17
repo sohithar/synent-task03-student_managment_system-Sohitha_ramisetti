@@ -1,0 +1,37 @@
+[
+    {
+        "id": "STU001",
+        "name": "Alice Johnson",
+        "age": 20,
+        "course": "Computer Science",
+        "date_added": "2026-05-17 09:00:00"
+    },
+    {
+        "id": "STU002",
+        "name": "Bob Smith",
+        "age": 21,
+        "course": "Information Technology",
+        "date_added": "2026-05-17 09:15:00"
+    },
+    {
+        "id": "STU003",
+        "name": "Carol Davis",
+        "age": 19,
+        "course": "Data Science",
+        "date_added": "2026-05-17 09:30:00"
+    },
+    {
+        "id": "STU004",
+        "name": "David Wilson",
+        "age": 22,
+        "course": "Web Development",
+        "date_added": "2026-05-17 09:45:00"
+    },
+    {
+        "id": "STU005",
+        "name": "Emma Brown",
+        "age": 20,
+        "course": "Business Administration",
+        "date_added": "2026-05-17 10:00:00"
+    }
+]

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <span class="logo-icon">📚</span>
+                <span class="logo-text">SMS</span>
+            </div>
+            <div class="navbar-info">
+                <span class="total-students">Total Students: <strong id="totalCount">0</strong></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Operations</h2>
+            </div>
+            <nav class="sidebar-menu">
+                <button class="menu-item active" data-view="dashboard">
+                    <span class="menu-icon">📊</span>
+                    <span class="menu-text">Dashboard</span>
+                </button>
+                <button class="menu-item" data-view="add">
+                    <span class="menu-icon">➕</span>
+                    <span class="menu-text">Add Student</span>
+                </button>
+                <button class="menu-item" data-view="view">
+                    <span class="menu-icon">👁️</span>
+                    <span class="menu-text">View All</span>
+                </button>
+                <button class="menu-item" data-view="search">
+                    <span class="menu-icon">🔍</span>
+                    <span class="menu-text">Search</span>
+                </button>
+                <button class="menu-item" data-view="update">
+                    <span class="menu-icon">✏️</span>
+                    <span class="menu-text">Update</span>
+                </button>
+                <button class="menu-item" data-view="delete">
+                    <span class="menu-icon">🗑️</span>
+                    <span class="menu-text">Delete</span>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Dashboard View -->
+            <section id="dashboard" class="view active">
+                <div class="view-header">
+                    <h1>Dashboard</h1>
+                    <p>Welcome to Student Management System</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-icon">👥</div>
+                        <div class="card-content">
+                            <div class="card-value" id="dashTotalStudents">0</div>
+                            <div class="card-label">Total Students</div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-icon">📖</div>
+                        <div class="card-content">
+                            <div class="card-value" id="dashTotalCourses">0</div>
+                            <div class="card-label">Total Courses</div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-icon">📅</div>
+                        <div class="card-content">
+                            <div class="card-value" id="dashAvgAge">0</div>
+                            <div class="card-label">Average Age</div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-icon">🎓</div>
+                        <div class="card-content">
+                            <div class="card-value" id="dashRecentCount">0</div>
+                            <div class="card-label">Recently Added</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <h2>Quick Stats</h2>
+                    <div class="stats-container">
+                        <div class="stat-box">
+                            <span class="stat-label">Oldest Student:</span>
+                            <span class="stat-value" id="oldestAge">N/A</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Youngest Student:</span>
+                            <span class="stat-value" id="youngestAge">N/A</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <h2>Recent Students</h2>
+                    <div id="recentStudentsContainer" class="recent-students">
+                        <p class="no-data">No students added yet</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Add Student View -->
+            <section id="add" class="view">
+                <div class="view-header">
+                    <h1>Add New Student</h1>
+                    <p>Fill in all the details to add a new student</p>
+                </div>
+
+                <form id="addStudentForm" class="form-container">
+                    <div class="form-group">
+                        <label for="studentId" class="form-label">Student ID</label>
+                        <input type="text" id="studentId" class="form-input" placeholder="e.g., STU001" required>
+                        <span class="form-error" id="idError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentName" class="form-label">Student Name</label>
+                        <input type="text" id="studentName" class="form-input" placeholder="e.g., John Doe" required>
+                        <span class="form-error" id="nameError"></span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studentAge" class="form-label">Age</label>
+                            <input type="number" id="studentAge" class="form-input" placeholder="e.g., 20" min="5" max="100" required>
+                            <span class="form-error" id="ageError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentCourse" class="form-label">Course</label>
+                            <input type="text" id="studentCourse" class="form-input" placeholder="e.g., Computer Science" required>
+                            <span class="form-error" id="courseError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Add Student</button>
+                        <button type="reset" class="btn btn-secondary">Clear</button>
+                    </div>
+                </form>
+
+                <div class="success-message" id="addSuccessMessage" style="display: none;">
+                    <span class="check-icon">✓</span>
+                    <span id="successText">Student added successfully!</span>
+                </div>
+            </section>
+
+            <!-- View All Students -->
+            <section id="view" class="view">
+                <div class="view-header">
+                    <h1>All Students</h1>
+                    <p>Complete list of all registered students</p>
+                </div>
+
+                <div class="search-filter">
+                    <input type="text" id="filterInput" class="filter-input" placeholder="Filter by name or course...">
+                    <select id="sortSelect" class="sort-select">
+                        <option value="name">Sort by Name</option>
+                        <option value="id">Sort by ID</option>
+                        <option value="age">Sort by Age</option>
+                        <option value="course">Sort by Course</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Name</th>
+                                <th>Age</th>
+                                <th>Course</th>
+                                <th>Date Added</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody">
+                            <tr class="no-data-row">
+                                <td colspan="5">No students found</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Search Student -->
+            <section id="search" class="view">
+                <div class="view-header">
+                    <h1>Search Student</h1>
+                    <p>Find student details by ID</p>
+                </div>
+
+                <div class="search-container">
+                    <div class="search-form">
+                        <input type="text" id="searchId" class="form-input" placeholder="Enter Student ID">
+                        <button class="btn btn-primary" id="searchBtn">Search</button>
+                    </div>
+                    <span class="form-error" id="searchError"></span>
+                </div>
+
+                <div id="searchResult" class="search-result" style="display: none;">
+                    <div class="result-card">
+                        <h2>Student Details</h2>
+                        <div class="result-grid">
+                            <div class="result-item">
+                                <span class="result-label">ID:</span>
+                                <span class="result-value" id="resultId"></span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Name:</span>
+                                <span class="result-value" id="resultName"></span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Age:</span>
+                                <span class="result-value" id="resultAge"></span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Course:</span>
+                                <span class="result-value" id="resultCourse"></span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Date Added:</span>
+                                <span class="result-value" id="resultDate"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Update Student -->
+            <section id="update" class="view">
+                <div class="view-header">
+                    <h1>Update Student</h1>
+                    <p>Modify existing student information</p>
+                </div>
+
+                <div class="search-container">
+                    <div class="search-form">
+                        <input type="text" id="updateSearchId" class="form-input" placeholder="Enter Student ID">
+                        <button class="btn btn-primary" id="updateSearchBtn">Find Student</button>
+                    </div>
+                    <span class="form-error" id="updateSearchError"></span>
+                </div>
+
+                <form id="updateStudentForm" class="form-container" style="display: none;">
+                    <div class="form-group">
+                        <label for="updateStudentId" class="form-label">Student ID</label>
+                        <input type="text" id="updateStudentId" class="form-input" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="updateStudentName" class="form-label">Student Name</label>
+                        <input type="text" id="updateStudentName" class="form-input" required>
+                        <span class="form-error" id="updateNameError"></span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="updateStudentAge" class="form-label">Age</label>
+                            <input type="number" id="updateStudentAge" class="form-input" min="5" max="100" required>
+                            <span class="form-error" id="updateAgeError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="updateStudentCourse" class="form-label">Course</label>
+                            <input type="text" id="updateStudentCourse" class="form-input" required>
+                            <span class="form-error" id="updateCourseError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Update Student</button>
+                        <button type="button" class="btn btn-secondary" id="cancelUpdateBtn">Cancel</button>
+                    </div>
+                </form>
+
+                <div class="success-message" id="updateSuccessMessage" style="display: none;">
+                    <span class="check-icon">✓</span>
+                    <span>Student updated successfully!</span>
+                </div>
+            </section>
+
+            <!-- Delete Student -->
+            <section id="delete" class="view">
+                <div class="view-header">
+                    <h1>Delete Student</h1>
+                    <p>Remove a student record permanently</p>
+                </div>
+
+                <div class="search-container">
+                    <div class="search-form">
+                        <input type="text" id="deleteSearchId" class="form-input" placeholder="Enter Student ID">
+                        <button class="btn btn-primary" id="deleteSearchBtn">Find Student</button>
+                    </div>
+                    <span class="form-error" id="deleteSearchError"></span>
+                </div>
+
+                <div id="deleteResult" class="delete-result" style="display: none;">
+                    <div class="delete-card">
+                        <h2>Confirm Deletion</h2>
+                        <p class="warning-text">⚠️ This action cannot be undone!</p>
+                        <div class="result-grid">
+                            <div class="result-item">
+                                <span class="result-label">ID:</span>
+                                <span class="result-value" id="deleteResultId"></span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Name:</span>
+                                <span class="result-value" id="deleteResultName"></span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Age:</span>
+                                <span class="result-value" id="deleteResultAge"></span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Course:</span>
+                                <span class="result-value" id="deleteResultCourse"></span>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button class="btn btn-danger" id="confirmDeleteBtn">Delete Permanently</button>
+                            <button class="btn btn-secondary" id="cancelDeleteBtn">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="success-message" id="deleteSuccessMessage" style="display: none;">
+                    <span class="check-icon">✓</span>
+                    <span>Student deleted successfully!</span>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Student Management System | Professional Edition | All Rights Reserved</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
